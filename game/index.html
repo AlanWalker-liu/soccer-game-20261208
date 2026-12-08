@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Street Strikers — 2v2 Turbo Soccer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="scoreboard">
+    <div class="team home">
+      <span class="team-name">AZURE STRIKERS</span>
+      <span class="score" id="score-home">0</span>
+    </div>
+    <div class="clock-box">
+      <div id="clock">01:30</div>
+      <div id="period">1ST HALF</div>
+    </div>
+    <div class="team away">
+      <span class="score" id="score-away">0</span>
+      <span class="team-name">CRIMSON ROVERS</span>
+    </div>
+  </header>
+  <div id="stamina-row">
+    <span class="stamina-label">TURBO</span>
+    <div id="stamina-bar"><div id="stamina-fill"></div></div>
+    <span id="stamina-hint">hold SHIFT to sprint &mdash; hold SPACE to charge a rocket shot</span>
+  </div>
+  <div id="pitch-wrap">
+    <canvas id="pitch" width="960" height="600"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="menu" class="overlay">
+      <h1>STREET STRIKERS</h1>
+      <p class="tagline">2v2 turbo soccer &mdash; first to 3 goals, or most goals in 90 seconds, wins.</p>
+      <p class="controls">
+        <b>Move</b> WASD / Arrow keys &nbsp;&middot;&nbsp;
+        <b>Shoot</b> hold SPACE, release to fire &nbsp;&middot;&nbsp;
+        <b>Pass</b> X &nbsp;&middot;&nbsp;
+        <b>Sprint</b> SHIFT (drains turbo)
+      </p>
+      <p class="tips">A charged shot rises over the keeper. Pass to your team-mate to split the press. Turbo runs out &mdash; spend it on the break, not the chase.</p>
+      <button id="start-btn">KICK OFF</button>
+    </div>
+    <div id="final" class="overlay hidden">
+      <h1 id="final-title">FULL TIME</h1>
+      <p id="final-score" class="final-score"></p>
+      <p id="final-note" class="final-note"></p>
+      <button id="again-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+  <footer id="help">You are <span class="blue-dot"></span> No. 10 (blue). Your team-mate is No. 7. Click KICK OFF, then play with keyboard. Mouse works on the buttons.</footer>
+</div>
+<script src="pitch.js"></script>
+<script src="physics.js"></script>
+<script src="players.js"></script>
+<script src="match.js"></script>
+<script src="audio.js"></script>
+<script src="input.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
